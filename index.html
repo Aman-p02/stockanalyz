@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock News Impact Analyzer | AI Powered Market Insights</title>
+    <meta name="description" content="Real-time stock news impact analyzer using rule-based + AI intelligence to detect sector impacts.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dark-theme">
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="glass-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                <span>Stock<span>Impact</span></span>
+            </div>
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="news-search-input" placeholder="Search news or stocks...">
+                </div>
+                <button id="theme-toggle" class="icon-btn">
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero">
+            <h1>Market Sentiment Analyzer</h1>
+            <p>Real-time impact analysis on market sectors using <strong>rule-based + AI powered</strong> intelligence.</p>
+            
+            <div class="mobile-search-container">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="news-search-input" placeholder="Search news or stocks...">
+                </div>
+            </div>
+            
+
+            <div class="sentiment-meter-container glass">
+                <div class="sentiment-label">
+                    <span><i class="fas fa-chart-line"></i> Overall Market Sentiment</span>
+                    <span id="sentiment-value">50% Neutral</span>
+                </div>
+                <div class="meter-track">
+                    <div id="meter-fill" class="meter-fill" style="width: 50%;"></div>
+                </div>
+                <div class="meter-labels">
+                    <span>Bearish</span>
+                    <span>Neutral</span>
+                    <span>Bullish</span>
+                </div>
+            </div>
+
+            <div class="filter-bar glass">
+                <button class="filter-btn active" data-sector="all">All Sectors</button>
+                <button class="filter-btn high-impact-btn" data-sector="high-impact">
+                    <i class="fas fa-bolt"></i> High Impact
+                </button>
+                <button class="filter-btn" data-sector="Banking">Banking</button>
+                <button class="filter-btn" data-sector="Energy">Energy</button>
+                <button class="filter-btn" data-sector="IT">IT</button>
+                <button class="filter-btn" data-sector="Pharma">Pharma</button>
+                <button class="filter-btn" data-sector="Auto">Auto</button>
+                <button class="filter-btn" data-sector="FMCG">FMCG</button>
+            </div>
+        </header>
+
+        <section id="news-grid" class="news-grid">
+            <div class="loader-container">
+                <div class="loader"></div>
+                <p>Analyzing live market feeds...</p>
+            </div>
+        </section>
+
+        <!-- Feedback & Bug Report Section -->
+        <section class="feedback-section glass">
+            <div class="feedback-header">
+                <h2><i class="fas fa-bug"></i> Suggestion & Bug Report</h2>
+                <p>Have an idea or found a bug? Let us know!</p>
+            </div>
+            <form action="https://api.web3forms.com/submit" method="POST" class="feedback-form">
+                <!-- IMPORTANT: Get your FREE Access Key from https://web3forms.com and paste it below -->
+                <input type="hidden" name="access_key" value="8b49065c-5016-4ff6-842f-197e798d84f1">
+                <input type="hidden" name="subject" value="StockImpact - Bug/Suggestion">
+                <input type="hidden" name="from_name" value="StockImpact App">
+                
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <select name="type">
+                        <option value="suggestion">💡 Suggestion</option>
+                        <option value="bug">🐛 Bug Report</option>
+                        <option value="other">💬 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea name="message" placeholder="Type your message here..." required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Report <i class="fas fa-paper-plane"></i></button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="glass-footer">
+        <div class="footer-content">
+            <p class="disclaimer">
+                <strong>⚠️ Disclaimer:</strong> We are not SEBI registered advisors. This tool provides AI-driven analysis for educational purposes only and is not 100% accurate. Market results and news impacts can be unpredictable. Please consult a professional before making any investment decisions.
+            </p>
+            <p class="copyright">
+                &copy; 2026 Stock News Impact Analyzer. Data refreshed in real-time via WebSockets.
+            </p>
+        </div>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js?v=2"></script>
+</body>
+</html>
