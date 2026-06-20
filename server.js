@@ -98,7 +98,7 @@ const STOCK_ALIASES = {
     'Karur Vysya Bank': ['karur vysya'],
     'City Union Bank': ['city union bank', 'cub'],
     'BANKBEES ETF': ['bankbees'],
-    'Reliance Industries': ['reliance', 'ril'],
+    'Reliance Industries': ['reliance', 'ril', 'jio'],
     'ONGC': ['ongc', 'oil and natural gas corporation'],
     'Tata Power': ['tata power'],
     'Adani Green': ['adani green'],
@@ -196,7 +196,7 @@ const STOCK_ALIASES = {
     'FMCGBEES ETF': ['fmcgbees'],
     'Larsen & Toubro': ['larsen & toubro', 'l&t', 'lt'],
     'Adani Enterprises': ['adani enterprises'],
-    'Jio Financial': ['jio financial', 'jiofin'],
+    'Jio Financial': ['jio financial', 'jiofin', 'jio'],
     'Tata Steel': ['tata steel'],
     'JSW Steel': ['jsw steel'],
     'Hindalco': ['hindalco'],
@@ -383,9 +383,11 @@ async function analyzeWithAI(title, description, fullText) {
 /**
  * 7. Improved Negation-Aware Sentiment Rule Engine
  * Extracts specific matched stocks from STOCK_ALIASES and assigns a title-fallback for simpleSummary.
+ * Searches in title, description, and full article text for company name matches.
  */
-function analyzeWithRules(title, description) {
-    const text = (title + ' ' + (description || '')).toLowerCase();
+function analyzeWithRules(title, description, fullText) {
+    const text = (title + ' ' + (description || '') + ' ' + (fullText || '')).toLowerCase();
+
     
     // Sector Detection (Regex-based exact matching)
     let detectedSector = 'Other';
@@ -640,7 +642,7 @@ async function fetchNews() {
                 let analysis = await analyzeWithAI(article.title, article.description, fullText);
                 
                 if (!analysis) {
-                    analysis = analyzeWithRules(article.title, article.description);
+                    analysis = analyzeWithRules(article.title, article.description, fullText);
                     analysis.isAI = false;
                 } else {
                     analysis.isAI = true;
