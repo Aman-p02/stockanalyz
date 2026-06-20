@@ -381,6 +381,42 @@ async function analyzeWithAI(title, description, fullText) {
 }
 
 /**
+ * Helper to generate a human-like plain language summary of a news event
+ * based on its sector classification and computed sentiment impact, for retail fallback.
+ */
+function generateSimpleSummary(sector, impact, title) {
+    const sectorText = sector === 'Other' ? 'general market' : `${sector} sector`;
+    let impactText = '';
+    let stocksText = '';
+    
+    if (sector === 'Banking') {
+        stocksText = ' banking companies like HDFC Bank, ICICI Bank, and SBI';
+    } else if (sector === 'Energy') {
+        stocksText = ' energy stocks such as Reliance Industries, Tata Power, and NTPC';
+    } else if (sector === 'IT') {
+        stocksText = ' IT majors like TCS, Infosys, and Wipro';
+    } else if (sector === 'Pharma') {
+        stocksText = ' healthcare and pharma firms like Sun Pharma, Cipla, and Dr Reddy\'s';
+    } else if (sector === 'Auto') {
+        stocksText = ' automotive companies like Tata Motors, Maruti Suzuki, and Mahindra';
+    } else if (sector === 'FMCG') {
+        stocksText = ' consumer goods companies like ITC, HUL, and Nestle';
+    } else {
+        stocksText = ' actively traded stocks in the market';
+    }
+
+    if (impact === 'Positive') {
+        impactText = `positive development that could boost confidence and drive stock prices up for${stocksText}.`;
+    } else if (impact === 'Negative') {
+        impactText = `negative news that might lead to short-term selling pressure or declining prices for${stocksText}.`;
+    } else {
+        impactText = `neutral event with steady conditions, meaning we don't expect major immediate movements for${stocksText}.`;
+    }
+    
+    return `Regarding "${title}": This appears to be a ${impactText}`;
+}
+
+/**
  * 7. Improved Negation-Aware Sentiment Rule Engine
  * Extracts specific matched stocks from STOCK_ALIASES and assigns a title-fallback for simpleSummary.
  * Searches in title, description, and full article text for company name matches.
@@ -545,13 +581,15 @@ function analyzeWithRules(title, description, fullText) {
         }
     }
 
+    const ruleSimpleSummary = generateSimpleSummary(detectedSector, impact, title);
+
     return {
         sector: detectedSector,
         impact: impact,
         sentimentScore: sentimentScore,
         isHighImpact: false,
         summary: title,
-        simpleSummary: title, // Rule fallback uses title for simpleSummary consistency
+        simpleSummary: ruleSimpleSummary, // Use the generated human-like summary
         explanation: description || "Analyzed via Rule-Engine.",
         affectedStocks: affectedStocks,
         stockReasoning: affectedStocks.length > 0 ? "Direct keyword match detected." : "No specific stocks matched in rule-based analysis."
