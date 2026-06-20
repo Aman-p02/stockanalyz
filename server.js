@@ -26,52 +26,59 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static('./'));
 
-// Expanded Fallback Rule System - Contains a large, realistic set of actively-traded NSE/BSE listed companies
+// Expanded Fallback Rule System - Contains a large, realistic set of actively-traded NSE/BSE and Global listed companies
 const RULES = {
     sectors: {
-        Banking: ['bank', 'hdfc', 'sbi', 'icici', 'axis', 'rbi', 'interest rate', 'repo rate', 'loan', 'mortgage', 'finance'],
-        Energy: ['reliance', 'ongc', 'oil', 'gas', 'petrol', 'diesel', 'renewable', 'solar', 'wind', 'power', 'coal', 'energy'],
-        IT: ['tcs', 'infosys', 'wipro', 'tech', 'software', 'digital', 'ai', 'cloud', 'cyber', 'it services', 'tata consultancy'],
-        Pharma: ['pharma', 'dr reddy', 'sun pharma', 'vaccine', 'medicine', 'health', 'drug', 'fda', 'clinical', 'hospital'],
-        Auto: ['tata motors', 'maruti', 'mahindra', 'ev', 'vehicle', 'automobile', 'car', 'truck'],
-        FMCG: ['itc', 'unilever', 'hul', 'nestle', 'consumption', 'retail', 'fmcg', 'goods']
+        Banking: ['bank', 'hdfc', 'sbi', 'icici', 'axis', 'rbi', 'interest rate', 'repo rate', 'loan', 'mortgage', 'finance', 'jpmorgan', 'goldman', 'wells fargo', 'citigroup', 'fed', 'federal reserve', 'treasury', 'central bank', 'inflation', 'yield'],
+        Energy: ['reliance', 'ongc', 'oil', 'gas', 'petrol', 'diesel', 'renewable', 'solar', 'wind', 'power', 'coal', 'energy', 'exxon', 'chevron', 'crude', 'brent', 'opec', 'aramco', 'bp'],
+        IT: ['tcs', 'infosys', 'wipro', 'tech', 'software', 'digital', 'ai', 'cloud', 'cyber', 'it services', 'tata consultancy', 'apple', 'microsoft', 'google', 'nvidia', 'meta', 'alphabet', 'amazon', 'semiconductor', 'chip', 'nasdaq', 'software', 'hardware'],
+        Pharma: ['pharma', 'dr reddy', 'sun pharma', 'vaccine', 'medicine', 'health', 'drug', 'fda', 'clinical', 'hospital', 'pfizer', 'moderna', 'astrazeneca', 'novartis', 'roche', 'eli lilly', 'johnson & johnson', 'biotech'],
+        Auto: ['tata motors', 'maruti', 'mahindra', 'ev', 'vehicle', 'automobile', 'car', 'truck', 'tesla', 'toyota', 'volkswagen', 'byd', 'ford', 'general motors', 'hyundai'],
+        FMCG: ['itc', 'unilever', 'hul', 'nestle', 'consumption', 'retail', 'fmcg', 'goods', 'walmart', 'coca-cola', 'coke', 'pepsico', 'pepsi', 'costco', 'mcdonalds', 'starbucks', 'nike']
     },
     stocks: {
         Banking: [
             'HDFC Bank', 'SBI', 'ICICI Bank', 'Axis Bank', 'Kotak Mahindra', 'IndusInd Bank', 'Bank of Baroda', 
             'PNB', 'Canara Bank', 'IDFC First Bank', 'Federal Bank', 'Union Bank', 'IDBI Bank', 'Indian Bank', 
-            'Bandhan Bank', 'RBL Bank', 'Yes Bank', 'Karur Vysya Bank', 'City Union Bank', 'BANKBEES ETF'
+            'Bandhan Bank', 'RBL Bank', 'Yes Bank', 'Karur Vysya Bank', 'City Union Bank', 'BANKBEES ETF',
+            'JPMorgan Chase', 'Bank of America', 'Goldman Sachs', 'Morgan Stanley', 'Wells Fargo', 'Citigroup', 'Berkshire Hathaway', 'HSBC'
         ],
         Energy: [
             'Reliance Industries', 'ONGC', 'Tata Power', 'Adani Green', 'NTPC', 'Coal India', 'BPCL', 'IOC', 
             'Power Grid', 'GAIL', 'Adani Power', 'JSW Energy', 'NHPC', 'Indian Energy Exchange', 'Oil India', 
-            'Castrol India', 'Adani Total Gas', 'Mahanagar Gas', 'Indraprastha Gas', 'NIFTYBEES ETF'
+            'Castrol India', 'Adani Total Gas', 'Mahanagar Gas', 'Indraprastha Gas', 'NIFTYBEES ETF',
+            'ExxonMobil', 'Chevron', 'Shell', 'BP', 'Saudi Aramco'
         ],
         IT: [
             'TCS', 'Infosys', 'Wipro', 'HCL Tech', 'LTIMindtree', 'Tech Mahindra', 'Tata Elxsi', 'Persistent Systems', 
             'Coforge', 'Mphasis', 'Oracle Financial Services', 'KPIT Technologies', 'Tata Technologies', 'Cyient', 
-            'Birlasoft', 'Sonata Software', 'Zensar Technologies', 'Happiest Minds', 'Intellect Design', 'ITBEES ETF'
+            'Birlasoft', 'Sonata Software', 'Zensar Technologies', 'Happiest Minds', 'Intellect Design', 'ITBEES ETF',
+            'Apple', 'Microsoft', 'Alphabet (Google)', 'Amazon', 'Nvidia', 'Meta', 'Netflix', 'Salesforce', 'Adobe', 'AMD', 'Intel', 'TSMC'
         ],
         Pharma: [
             'Sun Pharma', 'Dr Reddy\'s', 'Cipla', 'Divi\'s Lab', 'Apollo Hospitals', 'Lupin', 'Zydus Life', 
             'Aurobindo Pharma', 'Biocon', 'Torrent Pharma', 'Max Healthcare', 'IPCA Labs', 'Laurus Labs', 
-            'Glenmark', 'Alkem Laboratories', 'Syngene', 'Gland Pharma', 'Abbott India', 'Pfizer India', 'PHARMABEES ETF'
+            'Glenmark', 'Alkem Laboratories', 'Syngene', 'Gland Pharma', 'Abbott India', 'Pfizer India', 'PHARMABEES ETF',
+            'Pfizer', 'Johnson & Johnson', 'Eli Lilly', 'Merck', 'Novartis', 'Roche', 'AstraZeneca', 'Moderna'
         ],
         Auto: [
             'Tata Motors', 'Maruti Suzuki', 'Mahindra & Mahindra', 'Bajaj Auto', 'Eicher Motors', 'TVS Motor', 
             'Hero MotoCorp', 'Ashok Leyland', 'Bharat Forge', 'MRF', 'Balkrishna Industries', 'Apollo Tyres', 
-            'CEAT', 'Exide Industries', 'Amara Raja Energy', 'Motherson Sumi', 'Sona BLW', 'Bosch', 'AUTOBEES ETF'
+            'CEAT', 'Exide Industries', 'Amara Raja Energy', 'Motherson Sumi', 'Sona BLW', 'Bosch', 'AUTOBEES ETF',
+            'Tesla', 'Toyota', 'Volkswagen', 'BYD', 'General Motors', 'Ford'
         ],
         FMCG: [
             'ITC', 'Hindustan Unilever', 'Nestle India', 'Britannia', 'Dabur', 'Marico', 'Godrej Consumer', 
             'Varun Beverages', 'Colgate-Palmolive', 'Tata Consumer', 'Emami', 'Gillette India', 'Procter & Gamble', 
-            'Jyothy Labs', 'Zydus Wellness', 'Bikaji Foods', 'Balaji Amines', 'FMCGBEES ETF'
+            'Jyothy Labs', 'Zydus Wellness', 'Bikaji Foods', 'Balaji Mines', 'FMCGBEES ETF',
+            'Walmart', 'Costco', 'Coca-Cola', 'PepsiCo', 'McDonald\'s', 'Nike'
         ],
         Other: [
             'NIFTYBEES', 'JUNIORBEES', 'GOLDBEES', 'Adani Enterprises', 'Larsen & Toubro', 'Jio Financial', 
             'Tata Steel', 'JSW Steel', 'Hindalco', 'Vedanta', 'DLF', 'Godrej Properties', 'Macrotech Developers', 
             'Titan Company', 'Trent', 'Kalyan Jewellers', 'InterGlobe Aviation', 'IRCTC', 'Zomato', 'Paytm', 
-            'Nykaa', 'Policybazaar', 'Delhivery'
+            'Nykaa', 'Policybazaar', 'Delhivery',
+            'S&P 500 Index', 'Nasdaq Composite', 'Dow Jones Industrial Average'
         ]
     }
 };
@@ -213,7 +220,69 @@ const STOCK_ALIASES = {
     'Paytm': ['paytm'],
     'Nykaa': ['nykaa'],
     'Policybazaar': ['policybazaar', 'pb fintech'],
-    'Delhivery': ['delhivery']
+    'Delhivery': ['delhivery'],
+
+    // Global Banking & Finance
+    'JPMorgan Chase': ['jpmorgan', 'jp morgan', 'jpm'],
+    'Bank of America': ['bank of america', 'bofa', 'bac'],
+    'Goldman Sachs': ['goldman sachs', 'goldman', 'gs'],
+    'Morgan Stanley': ['morgan stanley', 'ms'],
+    'Wells Fargo': ['wells fargo', 'wfc'],
+    'Citigroup': ['citigroup', 'citi', 'c'],
+    'Berkshire Hathaway': ['berkshire hathaway', 'berkshire', 'brk'],
+    'HSBC': ['hsbc'],
+    
+    // Global Energy
+    'ExxonMobil': ['exxonmobil', 'exxon mobil', 'exxon', 'xom'],
+    'Chevron': ['chevron', 'cvx'],
+    'Shell': ['shell', 'rds'],
+    'BP': ['bp'],
+    'Saudi Aramco': ['aramco', 'saudi aramco'],
+    
+    // Global IT & Tech
+    'Apple': ['apple', 'aapl', 'iphone maker'],
+    'Microsoft': ['microsoft', 'msft', 'windows maker'],
+    'Alphabet (Google)': ['alphabet', 'google', 'googl', 'goog'],
+    'Amazon': ['amazon', 'amzn'],
+    'Nvidia': ['nvidia', 'nvda', 'chipmaker'],
+    'Meta': ['meta', 'facebook', 'instagram'],
+    'Netflix': ['netflix', 'nflx'],
+    'Salesforce': ['salesforce', 'crm'],
+    'Adobe': ['adobe', 'adbe'],
+    'AMD': ['amd', 'advanced micro devices'],
+    'Intel': ['intel', 'intc'],
+    'TSMC': ['tsmc', 'taiwan semiconductor'],
+    
+    // Global Pharma
+    'Pfizer': ['pfizer', 'pfe'],
+    'Johnson & Johnson': ['johnson & johnson', 'jnj'],
+    'Eli Lilly': ['eli lilly', 'lly'],
+    'Merck': ['merck', 'mrk'],
+    'Novartis': ['novartis', 'nvs'],
+    'Roche': ['roche'],
+    'AstraZeneca': ['astrazeneca', 'azn'],
+    'Moderna': ['moderna', 'mrna'],
+    
+    // Global Auto
+    'Tesla': ['tesla', 'tsla', 'elon musk\'s car company'],
+    'Toyota': ['toyota', 'tm'],
+    'Volkswagen': ['volkswagen', 'vw'],
+    'BYD': ['byd'],
+    'General Motors': ['general motors', 'gm'],
+    'Ford': ['ford motor', 'ford', 'f'],
+    
+    // Global FMCG & Retail
+    'Walmart': ['walmart', 'wmt'],
+    'Costco': ['costco', 'cost'],
+    'Coca-Cola': ['coca-cola', 'coca cola', 'coke', 'ko'],
+    'PepsiCo': ['pepsico', 'pepsi', 'pep'],
+    'McDonald\'s': ['mcdonald\'s', 'mcdonalds', 'mcd'],
+    'Nike': ['nike', 'nke'],
+    
+    // Global Indices
+    'S&P 500 Index': ['s&p 500', 'spx', 's&p500', 'standard & poor'],
+    'Nasdaq Composite': ['nasdaq', 'ndx', 'nasdaq 100'],
+    'Dow Jones Industrial Average': ['dow jones', 'dji', 'dow']
 };
 
 /**
@@ -241,6 +310,47 @@ function normalizeUrl(urlStr) {
     } catch (e) {
         return urlStr.toLowerCase();
     }
+}
+
+/**
+ * 2. Title Similarity Helper to detect duplicate news from different websites
+ * Uses word overlap ratio and string inclusion checks to verify if two titles describe the same news.
+ */
+function isSimilarNews(title1, title2) {
+    if (!title1 || !title2) return false;
+    
+    const cleanStr = (str) => str.toLowerCase().replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+    const c1 = cleanStr(title1);
+    const c2 = cleanStr(title2);
+    
+    if (c1 === c2) return true;
+    
+    // Substring inclusion check (if one title is completely included in the other and is long enough)
+    if (c1.length > 15 && c2.length > 15) {
+        if (c1.includes(c2) || c2.includes(c1)) return true;
+    }
+    
+    // Stop words to ignore during similarity calculations
+    const stopWords = new Set([
+        'in', 'the', 'on', 'a', 'and', 'to', 'for', 'at', 'of', 'with', 'by', 'as', 'an', 
+        'is', 'are', 'was', 'were', 'be', 'been', 'has', 'have', 'had', 'from', 'about', 
+        'into', 'over', 'under', 'but', 'if', 'or', 'after', 'before', 'says', 'said', 'will'
+    ]);
+    
+    const getWords = (s) => s.split(' ').filter(w => w.length > 2 && !stopWords.has(w));
+    const w1 = getWords(c1);
+    const w2 = getWords(c2);
+    
+    if (w1.length === 0 || w2.length === 0) return false;
+    
+    const set2 = new Set(w2);
+    const intersection = w1.filter(w => set2.has(w));
+    
+    const overlapRatio1 = intersection.length / w1.length;
+    const overlapRatio2 = intersection.length / w2.length;
+    
+    // If either title has 60% or more overlap in meaningful words, they are likely duplicates
+    return overlapRatio1 >= 0.60 || overlapRatio2 >= 0.60;
 }
 
 /**
@@ -337,7 +447,7 @@ async function analyzeWithAI(title, description, fullText) {
     const modelNames = ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-2.5-pro"];
     
     const prompt = `
-    Analyze this Indian Stock Market / Global Macro news:
+    Analyze this Indian Stock Market / Global Macro news (including Indian stocks and major Global stocks like Apple, Nvidia, Tesla, Microsoft, Alphabet, JPMorgan, etc.):
     Title: ${title}
     Context: ${description || "N/A"}
     Full Article Snippet: ${fullText || "N/A"}
@@ -390,19 +500,19 @@ function generateSimpleSummary(sector, impact, title) {
     let stocksText = '';
     
     if (sector === 'Banking') {
-        stocksText = ' banking companies like HDFC Bank, ICICI Bank, and SBI';
+        stocksText = ' banking companies like HDFC Bank, SBI, and JPMorgan';
     } else if (sector === 'Energy') {
-        stocksText = ' energy stocks such as Reliance Industries, Tata Power, and NTPC';
+        stocksText = ' energy stocks such as Reliance Industries, ExxonMobil, and Tata Power';
     } else if (sector === 'IT') {
-        stocksText = ' IT majors like TCS, Infosys, and Wipro';
+        stocksText = ' IT and Tech majors like TCS, Apple, Infosys, and Nvidia';
     } else if (sector === 'Pharma') {
-        stocksText = ' healthcare and pharma firms like Sun Pharma, Cipla, and Dr Reddy\'s';
+        stocksText = ' healthcare and pharma firms like Sun Pharma, Pfizer, and Cipla';
     } else if (sector === 'Auto') {
-        stocksText = ' automotive companies like Tata Motors, Maruti Suzuki, and Mahindra';
+        stocksText = ' automotive companies like Tata Motors, Tesla, and Mahindra';
     } else if (sector === 'FMCG') {
-        stocksText = ' consumer goods companies like ITC, HUL, and Nestle';
+        stocksText = ' consumer goods and retail giants like ITC, Walmart, and HUL';
     } else {
-        stocksText = ' actively traded stocks in the market';
+        stocksText = ' actively traded Indian and global stocks in the market';
     }
 
     if (impact === 'Positive') {
@@ -647,13 +757,29 @@ async function fetchNews() {
 
         const uniqueArticles = [];
         const seenLinks = new Set();
-        allArticles.forEach(a => {
+        
+        for (const a of allArticles) {
             const norm = normalizeUrl(a.link);
-            if (!seenLinks.has(norm)) {
-                seenLinks.add(norm);
-                uniqueArticles.push(a);
+            
+            // 1. Skip if link is already processed in this batch
+            if (seenLinks.has(norm)) continue;
+            
+            // 2. Skip if a similar title has already been added in this batch
+            const isDupInBatch = uniqueArticles.some(existing => isSimilarNews(existing.title, a.title));
+            if (isDupInBatch) {
+                console.log(`[${timestamp}] [Scanner Info] Skipping duplicate article in current scan batch: "${a.title.substring(0, 40)}..."`);
+                continue;
             }
-        });
+            
+            // 3. Skip if a similar title already exists in the active newsCache (previously processed)
+            const isDupInCache = newsCache.some(cached => isSimilarNews(cached.title, a.title));
+            if (isDupInCache) {
+                continue;
+            }
+            
+            seenLinks.add(norm);
+            uniqueArticles.push(a);
+        }
 
         const unanalyzedArticles = uniqueArticles.filter(article => {
             const normLink = normalizeUrl(article.link);
