@@ -134,8 +134,10 @@ main { max-width: 1200px; margin: 100px auto 40px; padding: 0 2rem; }
 
 .news-card h3 { font-size: 1.3rem; line-height: 1.4; margin-bottom: 1rem; font-weight: 700; }
 .ai-detail-box { background: rgba(0,0,0,0.1); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border-left: 3px solid var(--primary); }
+.simple-summary-box { background: rgba(0,0,0,0.13); border-radius: 12px; padding: 1rem; margin-bottom: 1rem; border-left: 3px solid var(--positive); }
 .ai-label { font-size: 0.65rem; text-transform: uppercase; color: var(--primary); font-weight: 800; display: block; margin-bottom: 0.4rem; }
 .ai-explanation { font-size: 0.9rem; color: var(--text-main); line-height: 1.5; }
+
 
 .stock-impact-box { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--glass-border); }
 .stock-pills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; }

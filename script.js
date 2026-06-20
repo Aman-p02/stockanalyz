@@ -104,6 +104,13 @@ function renderNews() {
                 <span class="ai-label">Analysis Logic</span>
                 <p class="ai-explanation">${news.explanation || news.description}</p>
             </div>
+            
+            <!-- In Simple Words section for retail readers -->
+            <div class="simple-summary-box">
+                <span class="ai-label" style="color: var(--positive);"><i class="fas fa-book-open"></i> In Simple Words</span>
+                <p class="ai-explanation">${news.simpleSummary || news.summary || news.title}</p>
+            </div>
+
 
             <div class="stock-impact-box">
                 <span class="ai-label" style="width: 100%; margin-bottom: 0.8rem;">Targeted stocks</span>
